@@ -200,7 +200,7 @@
 
   /* ═════════ Вступление ═════════ */
   function startMode(key) {
-    S = { mode: key, i: 0, res: [], tries: 0, busy: false, tl: null };
+    S = { mode: key, i: 0, res: [], tries: 0, busy: false, tl: null, pts: 0 };
     const m = M();
     setHead(m);
     show(`<section class="sticker intro screen">
@@ -277,11 +277,10 @@
         <div class="cards" id="opts">${ids.map((id) => `<button class="card" type="button" data-id="${id}"><span>${m.events[id].text}</span></button>`).join("")}</div>`;
     } else {
       const d = m.cities[c.id];
-      const P = m.professions;
-      const ks = shuffle([d.pro].concat(shuffle(Object.keys(P).filter((k) => k !== d.pro)).slice(0, 3)));
       h += `<div class="ticket"><span class="lbl">ЗАДАЧА</span>${d.task}</div>
-        <div class="ask">${m.ask}</div>
-        <div class="cards two" id="opts">${ks.map((k) => `<button class="card" type="button" data-k="${k}">${window.icon(P[k].icon)}<b>${P[k].name}</b></button>`).join("")}</div>`;
+        <div class="ask">Шаг 1 · ${m.ask}</div>
+        <div class="cards two" id="opts">${shuffle(d.team.map((t, k) => k)).map((k) => `<button class="card" type="button" data-k="${k}"><b>${d.team[k]}</b></button>`).join("")}</div>
+        <div id="fb1"></div><div id="q2"></div>`;
     }
     h += `<div id="fb"></div><div class="nextbar" id="nb"></div>`;
     box.innerHTML = h;
@@ -328,17 +327,44 @@
       fb(ok ? "good" : "bad", ok ? "Верно! Глава найдена." : "Эта глава — из другого города.", `<p><span class="when">${e.when}</span> ${e.short}. ${e.more}</p>`);
       drawTray();
     } else {
+      if (opts.classList.contains("done")) return;
       const d = m.cities[c.id];
-      const P = m.professions;
-      const ok = b.dataset.k === d.pro;
-      S.res[i] = ok;
+      const ok = b.dataset.k === "0";
+      S.ok1 = ok; if (ok) S.pts++;
       opts.classList.add("done");
       b.classList.add(ok ? "right" : "wrong");
-      if (!ok) $(`.card[data-k="${d.pro}"]`, opts).classList.add("right");
+      const rc = $(`.card[data-k="0"]`, opts);
+      rc.classList.add("right");
+      rc.insertAdjacentHTML("afterbegin", window.icon(m.professions[d.pro].icon));
       ok ? SFX.ok() : SFX.no();
-      fb(ok ? "good" : "bad", ok ? `Верно! В команде — ${P[d.pro].name.toLowerCase()}.` : `Здесь нужен другой специалист: ${P[d.pro].name.toLowerCase()}.`, `<p>${d.explain}</p>`);
-      flyTo($(`.card[data-k="${d.pro}"] .ic`, opts), $(`.slot[data-k="${i}"]`), () => drawTray());
+      $("#fb1").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><div class="h">${ok ? "✔ Верно! В команде" : "✎ Здесь нужен другой специалист"} — ${d.team[0].toLowerCase()}.</div></div>`;
+      $("#q2").innerHTML = `<div class="ask q2ask">Шаг 2 · Профессиональный вопрос</div><div class="q">${d.q2}</div>
+        <div class="cards" id="opts2">${shuffle(d.a2.map((t, k) => k)).map((k) => `<button class="card" type="button" data-a="${k}"><span>${d.a2[k]}</span></button>`).join("")}</div>`;
+      $$("#opts2 button").forEach((x) => x.addEventListener("click", () => answer2(x, c, i)));
+      if (window.innerWidth <= 900) setTimeout(() => $("#q2").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }), 120);
+      return;
     }
+    const emb = $(".cityhead .emb");
+    if (emb) { emb.innerHTML = cityIcon(c, true); emb.classList.add("reveal"); }
+    drawMap(false);
+    nextButton(i);
+  }
+
+  /* СПО, шаг 2: профессиональный вопрос */
+  function answer2(b, c, i) {
+    if (S.res[i] !== undefined) return;
+    const m = M();
+    const d = m.cities[c.id];
+    const o = $("#opts2");
+    const ok = b.dataset.a === "0";
+    if (ok) S.pts++;
+    S.res[i] = S.ok1;
+    o.classList.add("done");
+    b.classList.add(ok ? "right" : "wrong");
+    if (!ok) $(`.card[data-a="0"]`, o).classList.add("right");
+    ok ? SFX.ok() : SFX.no();
+    fb(ok ? "good" : "bad", ok ? "Точно! Специалист в деле." : `Правильный ответ: ${d.a2[0].charAt(0).toLowerCase() + d.a2[0].slice(1)}.`, `<p>${d.explain}</p>`);
+    flyTo($(`#opts .card[data-k="0"] .ic`), $(`.slot[data-k="${i}"]`), () => drawTray());
     const emb = $(".cityhead .emb");
     if (emb) { emb.innerHTML = cityIcon(c, true); emb.classList.add("reveal"); }
     drawMap(false);
@@ -520,7 +546,9 @@
       coll = `<div class="slots named">${CITIES.map((c, k) => { const p = P[m.cities[c.id].pro]; return `<div class="slot got${S.res[k] ? "" : " miss"}">${window.icon(p.icon)}<small>${p.name}<i>${c.name}</i></small></div>`; }).join("")}</div>`;
     }
     let score = "";
-    if (S.mode !== "1-4") {
+    if (S.mode === "spo") {
+      score = `<div class="score">Верных решений: <b>${S.pts}</b> из ${2 * N}</div>`;
+    } else if (S.mode !== "1-4") {
       score = `<div class="score">Верно с первого раза: <b>${right}</b> из ${N}</div>`;
       if (S.mode === "9-11" && S.tl) score += `<div class="score">Лента времени: <b>${S.tl.solvedAt ? (S.tl.solvedAt === 1 ? "с первой попытки" : "собрана") : "с подсказкой"}</b></div>`;
     } else {

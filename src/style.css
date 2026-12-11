@@ -263,6 +263,9 @@ main { max-width: 1360px; margin: 0 auto; padding: 10px clamp(12px, 3vw, 30px) 4
 .card b { font-family: var(--font-title); font-size: 1.05em; }
 .cards.done .card { pointer-events: none; }
 .cards.done .card:not(.right):not(.wrong) { opacity: .45; }
+.q2ask { margin-top: 18px; }
+#fb1 .feedback { margin-top: 12px; padding: 10px 16px; }
+#fb1 .feedback .h { margin: 0; }
 .card.right { background: var(--leaf-2); border-color: var(--leaf); box-shadow: 0 5px 0 #9cc98a; }
 .card.wrong { background: var(--berry-2); border-color: var(--berry); box-shadow: 0 5px 0 #eab2aa; }
 
