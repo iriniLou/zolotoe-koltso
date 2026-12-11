@@ -1079,6 +1079,8 @@ window.RING = {
   const CITIES = R.cities;
   const N = CITIES.length;
   const ORDER = ["1-4", "5-8", "9-11", "spo"];
+  /* Отдельная страница одного класса (папки 1-4/, 5-8/, 9-11/, spo/): без выбора класса */
+  const LOCK = window.LOCK && R.modes[window.LOCK] ? window.LOCK : null;
   /* цвет куполов нейтрального значка города */
   const DOME = { sergiev: ["#2b5fa8", 1], pereslavl: ["#4f9a3a"], rostov: ["#8e98a5"], yaroslavl: ["#e0aa3e"], kostroma: ["#4f9a3a"], ivanovo: ["#e0aa3e"], suzdal: ["#2b5fa8", 1], vladimir: ["#e0aa3e"] };
   /* что появляется на значке города после ответа — то же, что в копилке своего режима */
@@ -1643,12 +1645,12 @@ window.RING = {
       <div class="bridge">${window.rowan()}<h3>${R.bridge.title}</h3><p>${R.bridge.text}</p></div>
       <div class="actions">
         <button class="btn ghost" id="again" type="button">↺ Пройти ещё раз</button>
-        <button class="btn gold" id="other" type="button">Выбрать другой класс</button>
+        ${LOCK ? "" : `<button class="btn gold" id="other" type="button">Выбрать другой класс</button>`}
       </div>
     </section>`);
     confetti(110);
     $("#again").addEventListener("click", () => { SFX.tap(); startMode(S.mode); });
-    $("#other").addEventListener("click", () => { SFX.tap(); goHome(); });
+    if ($("#other")) $("#other").addEventListener("click", () => { SFX.tap(); goHome(); });
   }
 
   function confetti(n) {
@@ -1670,13 +1672,16 @@ window.RING = {
 
   /* ═════════ Навигация ═════════ */
   function goHome() {
+    if (LOCK) return startMode(LOCK);
     if (location.hash && location.hash !== "#") location.hash = "";
     else renderHome();
   }
   function route() {
+    if (LOCK) return startMode(LOCK);
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (R.modes[h]) startMode(h); else renderHome();
   }
+  if (LOCK) $("#homeBtn").setAttribute("aria-label", "В начало интерактива");
   $("#homeBtn").addEventListener("click", () => { SFX.tap(); goHome(); });
   window.addEventListener("hashchange", route);
   route();

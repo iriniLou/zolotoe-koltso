@@ -56,3 +56,11 @@ html = html.replace("<!-- Собрать один офлайн-файл: python 
 
 OUT.write_text(html, encoding="utf-8")
 print(f"Готово: {OUT}  ({OUT.stat().st_size / 1024:.0f} КБ)")
+
+# Отдельные страницы для каждого класса: открывают только свой интерактив, без выбора класса
+for mode in ["1-4", "5-8", "9-11", "spo"]:
+    d = ROOT / mode
+    d.mkdir(exist_ok=True)
+    one = html.replace("<script>window.ASSETS=", f'<script>window.LOCK="{mode}";</script>\n<script>window.ASSETS=', 1)
+    (d / "index.html").write_text(one, encoding="utf-8")
+    print(f"Готово: {d / 'index.html'}")
