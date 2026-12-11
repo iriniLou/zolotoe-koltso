@@ -1081,7 +1081,16 @@ window.RING = {
   const ORDER = ["1-4", "5-8", "9-11", "spo"];
   /* цвет куполов нейтрального значка города */
   const DOME = { sergiev: ["#2b5fa8", 1], pereslavl: ["#4f9a3a"], rostov: ["#8e98a5"], yaroslavl: ["#e0aa3e"], kostroma: ["#4f9a3a"], ivanovo: ["#e0aa3e"], suzdal: ["#2b5fa8", 1], vladimir: ["#e0aa3e"] };
-  const cityArt = (c, revealed) => (revealed ? window.ART[c.icon] : window.churchArt(DOME[c.id][0], DOME[c.id][1]));
+  /* что появляется на значке города после ответа — то же, что в копилке своего режима */
+  const txtArt = (t, fs) => '<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="Lora, Georgia, serif" font-weight="700" font-size="' + fs + '" fill="#8b1e2b">' + t + '</text>';
+  const prizeArt = (c) => {
+    const m = M();
+    if (S.mode === "5-8") return txtArt(m.cities[c.id].letter, 74);
+    if (S.mode === "9-11") { const t = m.events[c.id].tag; return txtArt(t, t.length <= 4 ? 36 : 27); }
+    if (S.mode === "spo") return window.ART[m.professions[m.cities[c.id].pro].icon];
+    return window.ART[c.icon];
+  };
+  const cityArt = (c, revealed) => (revealed ? prizeArt(c) : window.churchArt(DOME[c.id][0], DOME[c.id][1]));
   const cityIcon = (c, revealed) => `<svg viewBox="0 0 100 100" class="ic" aria-hidden="true" focusable="false">${cityArt(c, revealed)}</svg>`;
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
