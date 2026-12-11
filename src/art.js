@@ -153,10 +153,18 @@
       ${face(50, 54, 0.95)}
       <path d="M40 72l10 8 10-8" fill="#fff"/>`,
     flower: `
-      <path d="M50 92V56" stroke="#4f9a3a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M50 76c-10-10-22-8-26-4 6 6 18 8 26 4zM50 70c10-10 22-8 26-4-6 6-18 8-26 4z" fill="#6cb84a"/>
-      <g fill="#f08ab0"><circle cx="50" cy="22" r="13"/><circle cx="34" cy="34" r="13"/><circle cx="66" cy="34" r="13"/><circle cx="40" cy="50" r="13"/><circle cx="60" cy="50" r="13"/></g>
-      <circle cx="50" cy="38" r="10" fill="#f3c24a"/>`,
+      <path d="M50 96V66" stroke="#4f9a3a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M50 86c-10-10-22-8-26-4 6 6 18 8 26 4zM50 80c10-10 22-8 26-4-6 6-18 8-26 4z" fill="#6cb84a"/>
+      <path d="M27 50c-6-12 0-22 10-23 3 9 3 18-2 25zM73 50c6-12 0-22-10-23-3 9-3 18 2 25z" fill="#e57aa3"/>
+      <path d="M38 33c-3 8-3 16-1 22M62 33c3 8 3 16 1 22" stroke="#e8b84a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M39 58c0-7 5-11 11-11s11 4 11 11z" fill="#7fb64a"/>
+      <circle cx="50" cy="35" r="12.5" fill="#fde7cf"/>
+      <path d="M37.5 34c0-9 6-14.5 12.5-14.5S62.5 25 62.5 34c-3-4-7.5-6-12.5-6s-9.5 2-12.5 6z" fill="#e8b84a"/>
+      <circle cx="61" cy="24" r="3.2" fill="#f08ab0"/>
+      ${face(50, 36, 0.75)}
+      <path d="M23 48c4 15 14 23 27 23s23-8 27-23c-8 4-17 6-27 6s-19-2-27-6z" fill="#f08ab0"/>
+      <path d="M37 52c2 9 7 15 13 19 6-4 11-10 13-19-4 2-8 3-13 3s-9-1-13-3z" fill="#f7a8c6"/>`,
+
     rocket: `
       <path d="M50 6c16 12 22 32 18 58H32C28 38 34 18 50 6z" fill="#eef2f7"/>
       <path d="M50 6c7 5 12 12 15 20H35c3-8 8-15 15-20z" fill="#d1352b"/>
