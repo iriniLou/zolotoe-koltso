@@ -469,7 +469,6 @@ window.RING = {
   title: "Золотое кольцо России",
   years: "1967–2027 · 60 лет",
   lead: "В 1967 году журналист Юрий Бычков проехал по старинным городам и назвал свой маршрут «Золотое кольцо». В его классический вариант вошли восемь древних городов — по ним мы и поедем. Прошло 60 лет, и мы продолжаем это путешествие. Выберите свой класс и отправляйтесь в путь!",
-  teacherNote: "Можно проходить всем классом на интерактивной доске или каждому со своего телефона.",
 
   /* Города в порядке маршрута. x, y — место на карте (0–600). */
   moscow: { name: "Москва", x: 70, y: 540 },
@@ -1227,7 +1226,7 @@ window.RING = {
         <div class="hero-img" style="background-image:url('${asset("img/hero.webp")}')">
           <div class="hero-title"><h1>${R.title}</h1><br><span class="years">${R.years}</span></div>
         </div>
-        <div class="hero-body"><div><p>${R.lead}</p><p class="note">${R.teacherNote}</p></div>${window.rowan()}</div>
+        <div class="hero-body"><div><p>${R.lead}</p></div>${window.rowan()}</div>
       </div>
       <div class="ages">
         ${ORDER.map((k) => { const m = R.modes[k]; return `

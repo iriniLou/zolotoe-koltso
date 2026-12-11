@@ -183,7 +183,7 @@
         <div class="hero-img" style="background-image:url('${asset("img/hero.webp")}')">
           <div class="hero-title"><h1>${R.title}</h1><br><span class="years">${R.years}</span></div>
         </div>
-        <div class="hero-body"><div><p>${R.lead}</p><p class="note">${R.teacherNote}</p></div>${window.rowan()}</div>
+        <div class="hero-body"><div><p>${R.lead}</p></div>${window.rowan()}</div>
       </div>
       <div class="ages">
         ${ORDER.map((k) => { const m = R.modes[k]; return `
