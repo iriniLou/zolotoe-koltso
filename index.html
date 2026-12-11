@@ -214,6 +214,7 @@ main { max-width: 1360px; margin: 0 auto; padding: 10px clamp(12px, 3vw, 30px) 4
 .task { padding: clamp(16px, 2.4vw, 28px); min-height: 380px; }
 .cityhead { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .cityhead .emb { width: 76px; height: 76px; flex-shrink: 0; padding: 9px; border-radius: 50%; background: var(--paper); border: 4px solid var(--gold); box-shadow: 0 4px 0 rgba(0, 0, 0, .1); }
+.cityhead .emb.reveal { animation: pop .55s cubic-bezier(.3, 1.6, .5, 1); }
 .cityhead .step { font-size: 14px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
 .cityhead h2 { margin: 2px 0 0; font-family: var(--font-title); color: var(--wine); font-size: clamp(26px, 3vw, 40px); line-height: 1.05; }
 .q { font-family: var(--font-title); font-weight: 600; font-size: clamp(19px, 2vw, 25px); line-height: 1.35; margin: 4px 0 16px; }
@@ -495,7 +496,7 @@ window.RING = {
     "1-4": {
       grade: "1–4 классы",
       name: "Собери Золотое кольцо",
-      icon: "matr",
+      icon: "suitcase",
       what: "Загадки в каждом городе и сувениры в чемодан",
       intro: "Мы отправляемся в путешествие по Золотому кольцу! В каждом из восьми городов тебя ждёт загадка. Отгадаешь — получишь сувенир в чемодан, а на кольце загорится золотая бусина. Собери все восемь!",
       ask: "Отгадай загадку",
@@ -779,14 +780,14 @@ window.RING = {
       <path d="M12 62h76l-10 17c-2 3-5 5-9 5H31c-4 0-7-2-9-5z" fill="#8a5a33"/>
       <path d="M12 62h76l-2.5 5h-71z" fill="#6e4423"/>
       <circle cx="34" cy="72" r="2.6" fill="#e0aa3e"/><circle cx="50" cy="72" r="2.6" fill="#e0aa3e"/><circle cx="66" cy="72" r="2.6" fill="#e0aa3e"/>
-      <rect x="48" y="1" width="4.5" height="62" rx="2" fill="#5a3a20"/>
+      <rect x="48" y="12" width="4.5" height="51" rx="2" fill="#5a3a20"/>
       <path d="M53 17c15 7 23 22 25 41H53z" fill="#fff8ea"/>
       <path d="M53 33h19c2 3 3.6 6 4.4 9H53z" fill="#d1352b"/>
       <path d="M48 20c-11 7-18 19-20 38h20z" fill="#f1e3c4"/>
-      <rect x="52.5" y="3" width="20" height="4" fill="#fff"/>
-      <rect x="52.5" y="7" width="20" height="4" fill="#2b5fa8"/>
-      <rect x="52.5" y="11" width="20" height="4" fill="#d52b1e"/>
-      <rect x="52.5" y="3" width="20" height="12" fill="none" stroke="#c9b48c" stroke-width=".8"/>`,
+      <path d="M53 6h16l-2.67 2.67H53z" fill="#fff"/>
+      <path d="M53 8.67h13.33L65 10l1.33 1.33H53z" fill="#2b5fa8"/>
+      <path d="M53 11.33h13.33L69 14H53z" fill="#d52b1e"/>
+      <path d="M53 6h16l-4 4 4 4H53z" fill="none" stroke="#c9b48c" stroke-width=".7" stroke-linejoin="round"/>`,
 
     bell: `
       <path d="M50 10a5.5 5.5 0 0 1 5.5 5.5V19C69 22 76 34 76 50v14l8 10H16l8-10V50c0-16 7-28 20.5-31v-3.5A5.5 5.5 0 0 1 50 10z" fill="#e0aa3e"/>
@@ -991,6 +992,23 @@ window.RING = {
     pin: `<path d="M50 6c-18 0-30 13-30 29 0 22 30 55 30 55s30-33 30-55C80 19 68 6 50 6z" fill="#d1352b"/><circle cx="50" cy="35" r="12" fill="#fffaf0"/>`
   };
 
+  /* Нейтральный значок города (храм) — показывается, пока загадка не отгадана */
+  window.churchArt = function (dome, stars) {
+    return `
+      <path d="M8 90c10-6 24-8 42-8s32 2 42 8z" fill="#8dba68"/>
+      <rect x="24" y="48" width="52" height="40" fill="#fbf2df"/>
+      <rect x="62" y="48" width="14" height="40" fill="#eadcbf"/>
+      <rect x="20" y="44" width="60" height="6" rx="2" fill="#e3d1ad"/>
+      <rect x="37" y="30" width="26" height="16" fill="#fbf2df"/><rect x="55" y="30" width="8" height="16" fill="#eadcbf"/>
+      <path d="M35 32c0-12 8-19 15-25 7 6 15 13 15 25z" fill="${dome}"/>
+      <path d="M41 26c1-6 4-10 8-14" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${stars ? '<g fill="#f3c24a"><circle cx="45" cy="25" r="1.8"/><circle cx="55" cy="22" r="1.8"/><circle cx="51" cy="29" r="1.8"/><circle cx="58" cy="29" r="1.6"/></g>' : ""}
+      <path d="M50 0v8m-3.5-4.5h7" stroke="#b9832a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M42 88V72a8 8 0 0 1 16 0v16z" fill="#8a5a33"/>
+      <rect x="29" y="56" width="7" height="11" rx="3.5" fill="#d9c6a0"/><rect x="66" y="56" width="7" height="11" rx="3.5" fill="#cdb791"/>
+      <rect x="46" y="35" width="8" height="8" rx="4" fill="#d9c6a0"/>`;
+  };
+
   window.icon = function (name, cls) {
     const body = window.ART[name] || window.ART.pin;
     return `<svg viewBox="0 0 100 100" class="${cls || "ic"}" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -1020,6 +1038,10 @@ window.RING = {
   const CITIES = R.cities;
   const N = CITIES.length;
   const ORDER = ["1-4", "5-8", "9-11", "spo"];
+  /* цвет куполов нейтрального значка города */
+  const DOME = { sergiev: ["#2b5fa8", 1], pereslavl: ["#4f9a3a"], rostov: ["#8e98a5"], yaroslavl: ["#e0aa3e"], kostroma: ["#4f9a3a"], ivanovo: ["#e0aa3e"], suzdal: ["#2b5fa8", 1], vladimir: ["#e0aa3e"] };
+  const cityArt = (c, revealed) => (revealed ? window.ART[c.icon] : window.churchArt(DOME[c.id][0], DOME[c.id][1]));
+  const cityIcon = (c, revealed) => `<svg viewBox="0 0 100 100" class="ic" aria-hidden="true" focusable="false">${cityArt(c, revealed)}</svg>`;
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1129,7 +1151,7 @@ window.RING = {
       if (now) s += `<circle r="34" fill="none" stroke="#e0aa3e" stroke-width="4" class="ring-now"/>`;
       s += `<circle r="27" fill="#fff" filter="url(#${id}s)"/>
         <circle r="22.5" fill="${done ? "#fff3cf" : "#fffaf0"}" stroke="${done ? "#e0aa3e" : miss ? "#c9bfae" : now ? "#e0aa3e" : "#e3d1ad"}" stroke-width="${done || now ? 5 : 3.5}"/>
-        <svg x="-17" y="-17" width="34" height="34" viewBox="0 0 100 100" style="${state === "todo" ? "filter:grayscale(1);opacity:.45" : miss ? "filter:grayscale(.7);opacity:.75" : ""}">${window.ART[c.icon]}</svg>`;
+        <svg x="-17" y="-17" width="34" height="34" viewBox="0 0 100 100" style="${state === "todo" ? "filter:grayscale(1);opacity:.45" : miss ? "filter:grayscale(.7);opacity:.75" : ""}">${cityArt(c, done || miss)}</svg>`;
       if (done) s += `<g transform="translate(19 -19)"><circle r="9" fill="#4f9a3a" stroke="#fff" stroke-width="2.5"/><path d="M-4 0l3 3 5-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
       s += `</g><text class="lbl${state === "todo" ? " dim" : ""}" x="${c.x + c.lx}" y="${c.y + c.ly}" text-anchor="${c.anchor}">${c.label ? c.label.map((t, j) => `<tspan x="${c.x + c.lx}" dy="${j ? 21 : 0}">${t}</tspan>`).join("") : c.name}</text>`;
     });
@@ -1261,7 +1283,7 @@ window.RING = {
   }
 
   function head(c, i) {
-    return `<div class="cityhead"><div class="emb">${window.icon(c.icon)}</div>
+    return `<div class="cityhead"><div class="emb">${cityIcon(c, S.res[i] !== undefined)}</div>
       <div><div class="step">Остановка ${i + 1} из ${N}</div><h2>${c.name}</h2></div></div>`;
   }
 
@@ -1346,6 +1368,8 @@ window.RING = {
       fb(ok ? "good" : "bad", ok ? `Верно! В команде — ${P[d.pro].name.toLowerCase()}.` : `Здесь нужен другой специалист: ${P[d.pro].name.toLowerCase()}.`, `<p>${d.explain}</p>`);
       flyTo($(`.card[data-k="${d.pro}"] .ic`, opts), $(`.slot[data-k="${i}"]`), () => drawTray());
     }
+    const emb = $(".cityhead .emb");
+    if (emb) { emb.innerHTML = cityIcon(c, true); emb.classList.add("reveal"); }
     drawMap(false);
     nextButton(i);
   }

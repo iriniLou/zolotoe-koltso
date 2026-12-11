@@ -9,6 +9,10 @@
   const CITIES = R.cities;
   const N = CITIES.length;
   const ORDER = ["1-4", "5-8", "9-11", "spo"];
+  /* цвет куполов нейтрального значка города */
+  const DOME = { sergiev: ["#2b5fa8", 1], pereslavl: ["#4f9a3a"], rostov: ["#8e98a5"], yaroslavl: ["#e0aa3e"], kostroma: ["#4f9a3a"], ivanovo: ["#e0aa3e"], suzdal: ["#2b5fa8", 1], vladimir: ["#e0aa3e"] };
+  const cityArt = (c, revealed) => (revealed ? window.ART[c.icon] : window.churchArt(DOME[c.id][0], DOME[c.id][1]));
+  const cityIcon = (c, revealed) => `<svg viewBox="0 0 100 100" class="ic" aria-hidden="true" focusable="false">${cityArt(c, revealed)}</svg>`;
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -118,7 +122,7 @@
       if (now) s += `<circle r="34" fill="none" stroke="#e0aa3e" stroke-width="4" class="ring-now"/>`;
       s += `<circle r="27" fill="#fff" filter="url(#${id}s)"/>
         <circle r="22.5" fill="${done ? "#fff3cf" : "#fffaf0"}" stroke="${done ? "#e0aa3e" : miss ? "#c9bfae" : now ? "#e0aa3e" : "#e3d1ad"}" stroke-width="${done || now ? 5 : 3.5}"/>
-        <svg x="-17" y="-17" width="34" height="34" viewBox="0 0 100 100" style="${state === "todo" ? "filter:grayscale(1);opacity:.45" : miss ? "filter:grayscale(.7);opacity:.75" : ""}">${window.ART[c.icon]}</svg>`;
+        <svg x="-17" y="-17" width="34" height="34" viewBox="0 0 100 100" style="${state === "todo" ? "filter:grayscale(1);opacity:.45" : miss ? "filter:grayscale(.7);opacity:.75" : ""}">${cityArt(c, done || miss)}</svg>`;
       if (done) s += `<g transform="translate(19 -19)"><circle r="9" fill="#4f9a3a" stroke="#fff" stroke-width="2.5"/><path d="M-4 0l3 3 5-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
       s += `</g><text class="lbl${state === "todo" ? " dim" : ""}" x="${c.x + c.lx}" y="${c.y + c.ly}" text-anchor="${c.anchor}">${c.label ? c.label.map((t, j) => `<tspan x="${c.x + c.lx}" dy="${j ? 21 : 0}">${t}</tspan>`).join("") : c.name}</text>`;
     });
@@ -250,7 +254,7 @@
   }
 
   function head(c, i) {
-    return `<div class="cityhead"><div class="emb">${window.icon(c.icon)}</div>
+    return `<div class="cityhead"><div class="emb">${cityIcon(c, S.res[i] !== undefined)}</div>
       <div><div class="step">Остановка ${i + 1} из ${N}</div><h2>${c.name}</h2></div></div>`;
   }
 
@@ -335,6 +339,8 @@
       fb(ok ? "good" : "bad", ok ? `Верно! В команде — ${P[d.pro].name.toLowerCase()}.` : `Здесь нужен другой специалист: ${P[d.pro].name.toLowerCase()}.`, `<p>${d.explain}</p>`);
       flyTo($(`.card[data-k="${d.pro}"] .ic`, opts), $(`.slot[data-k="${i}"]`), () => drawTray());
     }
+    const emb = $(".cityhead .emb");
+    if (emb) { emb.innerHTML = cityIcon(c, true); emb.classList.add("reveal"); }
     drawMap(false);
     nextButton(i);
   }

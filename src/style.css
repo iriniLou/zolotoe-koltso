@@ -204,6 +204,7 @@ main { max-width: 1360px; margin: 0 auto; padding: 10px clamp(12px, 3vw, 30px) 4
 .task { padding: clamp(16px, 2.4vw, 28px); min-height: 380px; }
 .cityhead { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .cityhead .emb { width: 76px; height: 76px; flex-shrink: 0; padding: 9px; border-radius: 50%; background: var(--paper); border: 4px solid var(--gold); box-shadow: 0 4px 0 rgba(0, 0, 0, .1); }
+.cityhead .emb.reveal { animation: pop .55s cubic-bezier(.3, 1.6, .5, 1); }
 .cityhead .step { font-size: 14px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
 .cityhead h2 { margin: 2px 0 0; font-family: var(--font-title); color: var(--wine); font-size: clamp(26px, 3vw, 40px); line-height: 1.05; }
 .q { font-family: var(--font-title); font-weight: 600; font-size: clamp(19px, 2vw, 25px); line-height: 1.35; margin: 4px 0 16px; }

@@ -36,14 +36,14 @@
       <path d="M12 62h76l-10 17c-2 3-5 5-9 5H31c-4 0-7-2-9-5z" fill="#8a5a33"/>
       <path d="M12 62h76l-2.5 5h-71z" fill="#6e4423"/>
       <circle cx="34" cy="72" r="2.6" fill="#e0aa3e"/><circle cx="50" cy="72" r="2.6" fill="#e0aa3e"/><circle cx="66" cy="72" r="2.6" fill="#e0aa3e"/>
-      <rect x="48" y="1" width="4.5" height="62" rx="2" fill="#5a3a20"/>
+      <rect x="48" y="12" width="4.5" height="51" rx="2" fill="#5a3a20"/>
       <path d="M53 17c15 7 23 22 25 41H53z" fill="#fff8ea"/>
       <path d="M53 33h19c2 3 3.6 6 4.4 9H53z" fill="#d1352b"/>
       <path d="M48 20c-11 7-18 19-20 38h20z" fill="#f1e3c4"/>
-      <rect x="52.5" y="3" width="20" height="4" fill="#fff"/>
-      <rect x="52.5" y="7" width="20" height="4" fill="#2b5fa8"/>
-      <rect x="52.5" y="11" width="20" height="4" fill="#d52b1e"/>
-      <rect x="52.5" y="3" width="20" height="12" fill="none" stroke="#c9b48c" stroke-width=".8"/>`,
+      <path d="M53 6h16l-2.67 2.67H53z" fill="#fff"/>
+      <path d="M53 8.67h13.33L65 10l1.33 1.33H53z" fill="#2b5fa8"/>
+      <path d="M53 11.33h13.33L69 14H53z" fill="#d52b1e"/>
+      <path d="M53 6h16l-4 4 4 4H53z" fill="none" stroke="#c9b48c" stroke-width=".7" stroke-linejoin="round"/>`,
 
     bell: `
       <path d="M50 10a5.5 5.5 0 0 1 5.5 5.5V19C69 22 76 34 76 50v14l8 10H16l8-10V50c0-16 7-28 20.5-31v-3.5A5.5 5.5 0 0 1 50 10z" fill="#e0aa3e"/>
@@ -246,6 +246,23 @@
       <rect x="40" y="44" width="22" height="16" rx="3" fill="#fdf2dc"/><path d="M44 56l5-7 4 4 3-3 4 6z" fill="#4f9a3a"/>
       <circle cx="22" cy="92" r="4" fill="#3a2418"/><circle cx="78" cy="92" r="4" fill="#3a2418"/>`,
     pin: `<path d="M50 6c-18 0-30 13-30 29 0 22 30 55 30 55s30-33 30-55C80 19 68 6 50 6z" fill="#d1352b"/><circle cx="50" cy="35" r="12" fill="#fffaf0"/>`
+  };
+
+  /* Нейтральный значок города (храм) — показывается, пока загадка не отгадана */
+  window.churchArt = function (dome, stars) {
+    return `
+      <path d="M8 90c10-6 24-8 42-8s32 2 42 8z" fill="#8dba68"/>
+      <rect x="24" y="48" width="52" height="40" fill="#fbf2df"/>
+      <rect x="62" y="48" width="14" height="40" fill="#eadcbf"/>
+      <rect x="20" y="44" width="60" height="6" rx="2" fill="#e3d1ad"/>
+      <rect x="37" y="30" width="26" height="16" fill="#fbf2df"/><rect x="55" y="30" width="8" height="16" fill="#eadcbf"/>
+      <path d="M35 32c0-12 8-19 15-25 7 6 15 13 15 25z" fill="${dome}"/>
+      <path d="M41 26c1-6 4-10 8-14" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${stars ? '<g fill="#f3c24a"><circle cx="45" cy="25" r="1.8"/><circle cx="55" cy="22" r="1.8"/><circle cx="51" cy="29" r="1.8"/><circle cx="58" cy="29" r="1.6"/></g>' : ""}
+      <path d="M50 0v8m-3.5-4.5h7" stroke="#b9832a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M42 88V72a8 8 0 0 1 16 0v16z" fill="#8a5a33"/>
+      <rect x="29" y="56" width="7" height="11" rx="3.5" fill="#d9c6a0"/><rect x="66" y="56" width="7" height="11" rx="3.5" fill="#cdb791"/>
+      <rect x="46" y="35" width="8" height="8" rx="4" fill="#d9c6a0"/>`;
   };
 
   window.icon = function (name, cls) {
