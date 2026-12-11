@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Золотое кольцо России · 60 лет — интерактив</title>
+<meta name="description" content="Интерактив к занятию «Разговоры о важном»: путешествие по Золотому кольцу России для 1–4, 5–8, 9–11 классов и СПО.">
+<meta name="theme-color" content="#1f4a36">
+<!-- Собрать один офлайн-файл: python build.py  →  ../index.html -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <button class="logo" id="homeBtn" type="button" aria-label="На главную: выбор класса">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="34" r="22" fill="none" stroke="#e0aa3e" stroke-width="7"/>
+      <circle cx="32" cy="34" r="22" fill="none" stroke="#f7dc8f" stroke-width="2" stroke-dasharray="2 9"/>
+      <path d="M24 16c0-7 4-11 8-14 4 3 8 7 8 14z" fill="#e0aa3e"/>
+      <rect x="25" y="15" width="14" height="5" rx="1" fill="#fbf2df"/>
+    </svg>
+  </button>
+  <div class="heads">
+    <div class="brand">Золотое кольцо России <span>1967–2027 · 60 лет</span></div>
+    <div class="crumb" id="crumb"></div>
+  </div>
+  <div class="tools">
+    <div class="counter" id="counter" hidden></div>
+    <button class="round" id="soundBtn" type="button" aria-label="Выключить звук" title="Звук">
+      <svg viewBox="0 0 24 24" class="snd-on" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" class="snd-off" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
