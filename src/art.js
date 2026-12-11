@@ -36,11 +36,14 @@
       <path d="M12 62h76l-10 17c-2 3-5 5-9 5H31c-4 0-7-2-9-5z" fill="#8a5a33"/>
       <path d="M12 62h76l-2.5 5h-71z" fill="#6e4423"/>
       <circle cx="34" cy="72" r="2.6" fill="#e0aa3e"/><circle cx="50" cy="72" r="2.6" fill="#e0aa3e"/><circle cx="66" cy="72" r="2.6" fill="#e0aa3e"/>
-      <rect x="48" y="12" width="4.5" height="51" rx="2" fill="#5a3a20"/>
+      <rect x="48" y="1" width="4.5" height="62" rx="2" fill="#5a3a20"/>
       <path d="M53 17c15 7 23 22 25 41H53z" fill="#fff8ea"/>
       <path d="M53 33h19c2 3 3.6 6 4.4 9H53z" fill="#d1352b"/>
       <path d="M48 20c-11 7-18 19-20 38h20z" fill="#f1e3c4"/>
-      <path d="M53 6h16l-4 4 4 4H53z" fill="#2b5fa8"/>`,
+      <rect x="52.5" y="3" width="20" height="4" fill="#fff"/>
+      <rect x="52.5" y="7" width="20" height="4" fill="#2b5fa8"/>
+      <rect x="52.5" y="11" width="20" height="4" fill="#d52b1e"/>
+      <rect x="52.5" y="3" width="20" height="12" fill="none" stroke="#c9b48c" stroke-width=".8"/>`,
 
     bell: `
       <path d="M50 10a5.5 5.5 0 0 1 5.5 5.5V19C69 22 76 34 76 50v14l8 10H16l8-10V50c0-16 7-28 20.5-31v-3.5A5.5 5.5 0 0 1 50 10z" fill="#e0aa3e"/>
